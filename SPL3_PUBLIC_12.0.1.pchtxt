@@ -1,0 +1,509 @@
+@nsobid-90550D9101B015325E1A1C2D4195ADB462422D52
+# Spl 3 12.0.1
+
+@flag offset_shift 0x100
+
+// [!]  All patches are NOT online safe, **use them only in emuMMC**,
+//      and keep emuMMC offline forever, otherwise your console will
+//      be banned.
+//      Never boot the game with *any* patches enabled in sysMMC.
+//      If you are playing with your friends (LDN/LAN), make sure
+//      their consoles are in isolated emuMMC as well.
+//
+// <3 Special thanks to Shadow & Takaharu
+
+// Offline Lobby + Grizzco v2 [Coxxs]
+@enabled
+03989D80 60020191
+03989D88 C1008052
+0394F88C 60E20091
+0394F894 A1008052
+04F8D54D "nope" // Remove map change message
+039A0D78 2B010054 // Skip lobby tutorial
+
+// Offline Lobby Jukebox [Coxxs]
+@enabled
+039835B8 1F2003D5
+03230CBC 1F2003D5 // Skip time accuracy check
+
+// Train Station To Grand Festival grounds [Coxxs]
+@enabled
+03B55CC8 08018052
+03B55D60 08018052
+03B55D74 08018052
+
+// * Replays are stored in the "Cache" storage, you can use JKSV to backup/share/restore them.
+// * Requires at least 2 players in the game for replay to record properly.
+// Allow Record Replays (Shoal) [Coxxs]
+@enabled
+03365C80 7F011F6B
+
+// Offline Lobby View Replays [Coxxs]
+@enabled
+039964E0 28008052A8060039
+03377A7C 1F2003D5
+038B1774 01008052
+
+// View Replays - Allow Replays from other users [Coxxs]
+@enabled
+03372530 00040011
+03372488 1F2003D5
+033724E4 1F2003D5
+03372660 1F2003D5
+03372738 1F2003D5
+033727B4 1F2003D5
+
+// View Replays - Preserve incompatible Replays from old version [Coxxs]
+@enabled
+0399E6C8 1F2003D5
+
+// Offline shop [Takaharu]
+@enabled
+032B87A4 28008052
+
+// Allow saving offline [Coxxs]
+@disabled
+034BE4C4 1F2003D5
+034BE4EC 1F2003D5
+034BE4F8 1F2003D5
+034BE504 1F2003D51F2003D51F2003D51F2003D5
+
+// Always Lan [Takaharu]
+@disabled 
+034FD7D8 28008052
+
+// Quick Lan [Coxxs]
+@enabled 
+039622BC 1F050071
+
+// Dynamic double/triple buffering (only work on real hardware, -16.7ms input lag) [Coxxs]
+@enabled
+04536858 08408052
+
+// Force double buffering (may stutter on weak hardware, -16.7ms input lag) [Coxxs]
+@disabled
+04536858 08008052
+
+// https://github.com/theboy181/switch-ptchtxt-mods
+// 60fps [theboy181]
+@disabled
+0159866C E9030A2A
+03A61D14 E9030A2A
+
+// One Player Shoal v2 [Coxxs]
+@enabled
+04154808 1F010071 // Salmon Run
+0437DF48 1F050071 // Private Battle
+0437DF8C 08008052 // Private Battle (Team select)
+038F31B0 1F2003D5 // Prevent DC (SR)
+03905318 1F2003D5 // Prevent Empty Team DC (PB)
+032E67C8 7F9E0F71 // Prevent DC (In game)
+032E776C 1F2003D5 // Prevent DC (In game)
+032E7720 1F2003D5 // Prevent DC (In game)
+0389F61C 08008052 // Prevent DC
+
+// Salmon Run - Allow Hazard Level 200+ (Shoal) [Coxxs]
+@enabled
+04153550 08328052
+
+// * Note: Players who don't have savedata that picked a fest team will cause the game DC when they pick the signal
+// Allow Tricolor* (Shoal / Recon) [Coxxs]
+@disabled
+// 0437F500 C9008052
+06012510 05000000 // Not enough space for Tricolor since 10.0.0... Let's remove Clam Blitz :)
+
+// * Require Shoal Splatfest (Night + Bgm), and may cause BGM issues on other Tricolor stages
+// Show Grand Splatlands Bowl (Tricolor) + Force Grand Fest BGM* [Coxxs]
+@disabled
+016A85A4 28008052
+0389CA68 06010014 // Force BGM & Fix crash in stage intro
+0389CEA0 61008052 // ^
+03E62324 1F2003D5
+
+// Shoal Splatfest (Night + Bgm) v2 [Coxxs]
+@enabled
+0351B644 280080D2 // Splatfest Flag
+0389CA80 20008052 // Bgm id
+
+// Either = Charlie Team [Coxxs]
+@disabled
+03899738 1F2003D5 // Set Charlie flag (May cause issue when not playing Tricolor)
+032CBEA0 DF110071 // Either -> Charlie
+032CBFB0 DF110071 // Either -> Charlie
+032CCFF0 02008052 // Disable Either Random
+
+// Allow 10 Players [Coxxs]
+@disabled
+039029A0 490180D24901C0F2
+039090F0 490180D24901C0F2
+
+// Match duration = 3s [Coxxs]
+@disabled
+0389C820 68008052
+0389EBC8 1F2003D5 // Remove Error
+
+// Match duration = 1min [Coxxs]
+@disabled
+0389C820 88078052
+0389EBC8 1F2003D5 // Remove Error
+
+// Match duration = 10min [Coxxs]
+@disabled
+0389C820 084B8052
+0389EBC8 1F2003D5 // Remove Error
+
+// Shoal 10x [Coxxs]
+@enabled
+038A09D0 28008052
+038A0964 1F2003D5
+
+// Shoal 100x [Coxxs]
+@disabled
+038A09D0 48008052
+038A0964 1F2003D5
+
+// Shoal 333x [Coxxs]
+@disabled
+038A09D0 68008052
+038A0964 1F2003D5
+
+// Shoal 1x Conch Clash [Coxxs]
+@disabled
+038A09D0 88008052
+038A0964 1F2003D5
+
+// Shoal 10x Conch Clash [Coxxs]
+@disabled
+038A09D0 A8008052
+038A0964 1F2003D5
+
+// Shoal 33x Conch Clash [Coxxs]
+@disabled
+038A09D0 C8008052
+038A0964 1F2003D5
+
+// Enable Plaza Splatfest / Big Run [Coxxs]
+@enabled
+03D3D9E4 2900805209D100B9
+0353AD60 08008052 // Fix title screen
+0353ADBC 00008052 // Fix title screen
+03B66E50 20008052 // Prevent GameRecordOpFailed DC
+03B67290 1F2003D5 // Prevent GameRecordInitFailed DC
+03D3D900 08008052 // Prevent conflict with offline shop patch
+04F8D54D "nope"   // Remove map change message
+
+// Plaza Splatfest (Sneak Peek)
+@disabled
+03537728 4C0080520C0800B9
+
+// Plaza Splatfest (First Half)
+@disabled
+03537728 6C0080520C0800B9
+
+// Plaza Splatfest (Second Half)
+@enabled
+03537728 8C0080520C0800B9
+
+// Plaza Splatfest (After)
+@disabled
+03537728 AC0080520C0800B9
+
+// Plaza Big Run
+@disabled
+03537728 2C0080520C0800B9
+03537504 4D008052
+03537510 0D2800B9
+
+// Plaza Splatfest - Allow offline fest team selection (Require Allow saving offline) [Coxxs]
+@enabled
+03B46FE0 20008052
+03B472A4 20008052
+03B472C8 68008052
+
+// Plaza Splatfest - Bypass Cloth Change Limit [Coxxs]
+@disabled
+0386DED4 1F2003D5
+
+// Enable Challenge Modifiers
+@enabled
+0367A264 1F2003D5 // Load gfx/gyml outside Challenge
+035231F0 1F2003D51F2003D51F2003D51F2003D5
+03523200 1F2003D51F2003D51F2003D51F2003D5
+03523210 1F2003D51F2003D51F2003D51F2003D5
+03523220 1F2003D51F2003D51F2003D51F2003D5
+03523230 1F2003D51F2003D51F2003D51F2003D5
+03523240 1F2003D51F2003D51F2003D51F2003D5
+03523250 1F2003D51F2003D51F2003D51F2003D5
+03523260 1F2003D51F2003D51F2003D51F2003D5
+03523270 1F2003D51F2003D51F2003D51F2003D5
+03523280 1F2003D51F2003D51F2003D51F2003D5
+03523290 1F2003D51F2003D51F2003D51F2003D5
+035232A0 1F2003D51F2003D51F2003D51F2003D5
+035232B0 1F2003D51F2003D51F2003D51F2003D5
+035232C0 1F2003D51F2003D51F2003D51F2003D5
+035232D0 1F2003D51F2003D51F2003D51F2003D5
+035232E0 1F2003D51F2003D51F2003D51F2003D5
+035232F0 1F2003D51F2003D51F2003D51F2003D5
+03523300 1F2003D51F2003D51F2003D51F2003D5
+03523310 000080D2C0035FD6
+
+// Apply Challenge Modifier to all scene (May crash in lobby)
+@disabled
+0359D944 28008052
+
+// Challenge Modifier - SpecialFill
+@enabled
+035231F0 3F00007161000054200080D2C0035FD6 // 0
+
+// Challenge Modifier - FastRespawn
+@enabled
+03523200 3F04007161000054200080D2C0035FD6 // 1
+
+// Challenge Modifier - SpecialGaugeSave
+@enabled
+03523210 3F08007161000054200080D2C0035FD6 // 2
+
+// Challenge Modifier - HumanSpeedUp
+@enabled
+03523220 3F0C007161000054200080D2C0035FD6 // 3
+
+// Challenge Modifier - SquidSpeedUp
+@enabled
+03523230 3F10007161000054200080D2C0035FD6 // 4
+
+// Challenge Modifier - DeepFog
+@enabled
+03523240 3F14007161000054200080D2C0035FD6 // 5
+
+// Challenge Modifier - HumanSpeedDown
+@enabled
+03523250 3F18007161000054200080D2C0035FD6 // 6
+
+// Challenge Modifier - HighJump
+@enabled
+03523260 3F1C007161000054200080D2C0035FD6 // 7
+
+// Challenge Modifier - DieBlastLarge
+@enabled
+03523270 3F20007161000054200080D2C0035FD6 // 8
+
+// Challenge Modifier - SpawnArmorUp
+@enabled
+03523280 3F24007161000054200080D2C0035FD6 // 9
+
+// Challenge Modifier - ModifiedPowerClam
+@enabled
+03523290 3F2C007161000054200080D2C0035FD6 // 11
+
+// Challenge Modifier - SuperSubWeapon
+@enabled
+035232A0 3F30007161000054200080D2C0035FD6 // 12
+
+// Challenge Modifier - ModifiedRainmaker
+@enabled
+035232B0 3F34007161000054200080D2C0035FD6 // 13
+
+// Challenge Modifier - RainmakerDrop
+@enabled
+035232C0 3F38007161000054200080D2C0035FD6 // 14
+
+// Challenge Modifier - ModifiedTowerControl
+@disabled
+035232D0 3F40007161000054200080D2C0035FD6 // 16
+
+// Challenge Modifier - RollerBrushSpeedUp
+@disabled
+035232E0 3F44007161000054200080D2C0035FD6 // 17
+
+// Challenge Modifier - SuperSpecialWeapon
+@disabled
+035232F0 3F48007161000054200080D2C0035FD6 // 18
+
+// Challenge Modifier - JumpTimeSave
+@disabled
+03523300 3F4C007161000054200080D2C0035FD6 // 19
+
+// Challenge User Setting Modifier - RandomWeapon
+@disabled
+038AFE90 2A008052
+038AFE94 0A1F00B9
+038AFED0 1F2003D5
+
+// Challenge User Setting Modifier - DisableAdditionalGearSkill
+@disabled
+038AFE90 4A008052
+038AFE94 0A1F00B9
+038AFED0 1F2003D5
+
+// Challenge User Setting Modifier - DisableAdditionalGearSkillIfTurfWar
+@disabled
+038AFE90 6A008052
+038AFE94 0A1F00B9
+038AFED0 1F2003D5
+
+// Challenge User Setting Modifier - RandomAmiiboGear
+@disabled
+038AFE90 8A008052
+038AFE94 0A1F00B9
+038AFED0 1F2003D5
+
+// Challenge User Setting Modifier - RandomWeaponAndGearPower
+@disabled
+038AFE90 AA008052
+038AFE94 0A1F00B9
+038AFED0 1F2003D5
+
+// Show Big Run Stages
+@enabled
+0162A844 08008052
+
+// Grizzco - Show All Regular Weapons [Coxxs]
+@disabled
+0391AEEC 20008052
+0391AFA8 1F01086B
+
+// Grizzco - Show All Grizzco Weapons [Coxxs]
+@disabled
+0391AEEC 20008052
+0391AFA8 1F01086B
+039178B0 1F2003D5
+039178E0 280C4EF81F2003D5 // IsCoopRare
+039178F4 17000014
+
+// Salmon Run Wave Tide - Normal Tide [Coxxs]
+@disabled
+037FDE7C 2A008052
+
+// Salmon Run Wave Tide - Low Tide
+@disabled
+037FDE7C 0A008052
+
+// Salmon Run Wave Tide - High Tide
+@disabled
+037FDE7C 4A008052
+
+// Salmon Run - Allow 1 Player Night Wave [Coxxs]
+@disabled
+037FDEDC 1F000071
+
+// Salmon Run - Force King Salmonid on Wave 1 [Haxxie]
+@disabled
+037FC24C 1F2003D5
+037FC260 08008052
+
+// Salmon Run - Force King Salmonid on Wave 2 [Haxxie]
+@disabled
+037FC24C 1F2003D5
+037FC260 28008052
+
+// Salmon Run - Force King Salmonid on Wave 4 [Haxxie]
+@enabled
+037FC24C 1F2003D5
+037FC214 28008052
+037FC3EC 28008052
+
+// Salmon Run King Salmonid - Cohozuna [ashbinary]
+@disabled
+03760310 F5028052 // 23
+
+// Salmon Run King Salmonid - Horrorboros [ashbinary]
+@disabled
+03760310 15038052 // 24
+
+// Salmon Run King Salmonid - Megalodontia [ashbinary]
+@disabled
+03760310 35038052 // 25
+
+// Salmon Run King Salmonid - Triumvirate [ashbinary]
+@enabled
+03760310 D5038052 // 30
+
+// Salmon Run Wave Type - Regular [Coxxs]
+@disabled
+037FDE88 0B008052 // 0
+
+// Salmon Run Wave Type - Rush
+@disabled
+037FDE88 2B008052 // 1
+
+// Salmon Run Wave Type - Goldie Seeking
+@disabled
+037FDE88 4B008052 // 2
+
+// Salmon Run Wave Type - The Griller
+@disabled
+037FDE88 6B008052 // 3
+
+// Salmon Run Wave Type - The Mothership
+@disabled
+037FDE88 8B008052 // 4
+
+// Salmon Run Wave Type - Fog
+@disabled
+037FDE88 AB008052 // 5
+
+// Salmon Run Wave Type - Cohock Charge
+@disabled
+037FDE88 CB008052 // 6
+
+// Salmon Run Wave Type - Giant Tornado
+@disabled
+037FDE88 EB008052 // 7
+
+// Salmon Run Wave Type - Mudmouth Eruptions
+@disabled
+037FDE88 0B018052 // 8
+
+// Salmon Run - Bigrun
+@disabled
+03AFB0E4 88008052
+
+// Salmon Run - Pair
+@disabled
+03AFB0E4 A8008052
+
+// Salmon Run - UnderGround
+@disabled
+03AFB0E4 C8008052
+
+// Salmon Run - Contest
+@disabled
+03AFB0E4 E8008052
+
+// Sunset [Coxxs]
+@disabled
+012FCF1C 200080D2C0035FD6
+
+// Night [Coxxs]
+@disabled
+012FCF1C 400080D2C0035FD6
+
+// * Restart the game *again* to load the edited save
+// Save Edit* - Season=9 (Unlock Stages and more) [Coxxs]
+@disabled
+033CE030 21018052
+0346A2AC 21018052
+
+// Save Edit* - Sheldon Licences=300 [Coxxs]
+@disabled
+033E620C 81258052
+
+// Save Edit* - Level=21 [Coxxs]
+@disabled
+033E5AA0 81028052
+
+// Save Edit* - Money=9961472 [Coxxs]
+@disabled
+033E5DEC 0113A052
+
+// Save Edit* - Super Sea Snail=300 [Coxxs]
+@disabled
+033E5E70 81258052
+
+// * This patch attempts to close the game before users enter online games by mistake and get banned.
+// * Please note that the game also performs other checks before matchmaking.
+// * Never boot the game with *any* patches enabled in sysMMC.
+// Force close the game when matchmaking online*
+@enabled
+005C2A70 DEADBEEF
+005C3180 DEADBEEF
