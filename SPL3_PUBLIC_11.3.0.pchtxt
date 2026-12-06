@@ -247,9 +247,10 @@
 0351EC30 1F2003D51F2003D51F2003D51F2003D5
 0351EC40 000080D2C0035FD6
 
-// Apply Challenge Modifier to all scene (May crash in lobby)
+// Apply Challenge Modifier to all scene
 @disabled
 035962B4 28008052
+02FE8BF4 0010A0D2 // Larger SplSystem heap
 
 // Challenge Modifier - SpecialFill
 @enabled
